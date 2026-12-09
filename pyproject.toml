@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-intel"
+version = "0.1.0"
+description = "Crypto market intelligence and alerting bot"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2.0,<3",
+    "numpy>=1.26.0,<3",
+    "ccxt>=4.4.0",
+    "feedparser>=6.0.11",
+    "httpx>=0.27.0",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.1",
+    "apscheduler>=3.10.4",
+    "pandas-ta>=0.3.14b0; python_version >= '3.12'",
+    "vectorbt>=0.26.9",
+    "python-telegram-bot>=21.8",
+    "streamlit>=1.40.0",
+    "loguru>=0.7.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+market-intel = "market_intel.dashboard.health_server:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

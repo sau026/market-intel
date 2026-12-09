@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# Local SQLite data
+data/
+
+# IDE and operating system
+.vscode/
+.DS_Store
